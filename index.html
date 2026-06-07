@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADX Solución Digital | Agencia de Soporte Técnico Integral</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #05080f;
+  --surface: #0a0f1e;
+  --surface2: #0f1628;
+  --surface3: #141c32;
+  --accent: #2563ff;
+  --accent-light: #4f83ff;
+  --accent2: #00d4aa;
+  --accent3: #ff6b35;
+  --gold: #f0b429;
+  --text: #e2e8f8;
+  --muted: #6b7a99;
+  --border: rgba(255,255,255,0.06);
+  --border-accent: rgba(37,99,255,0.25);
+  --glow-blue: 0 0 60px rgba(37,99,255,0.2);
+  --glow-teal: 0 0 60px rgba(0,212,170,0.15);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ─── BACKGROUND ─── */
+.bg-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.bg-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(37,99,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37,99,255,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.bg-glow-1 {
+  position: absolute; width: 700px; height: 700px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(37,99,255,0.08) 0%, transparent 70%);
+  top: -200px; left: -200px;
+}
+.bg-glow-2 {
+  position: absolute; width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,212,170,0.06) 0%, transparent 70%);
+  bottom: 0; right: -100px;
+}
+
+/* ══════════════════════════════════════════
+   MEGA MENÚ ── NUEVA SECCIÓN
+══════════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 900;
+  padding: 0 48px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(5,8,15,0.92);
+  backdrop-filter: blur(28px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s;
+}
+
+nav.scrolled {
+  height: 58px;
+  background: rgba(5,8,15,0.98);
+  box-shadow: 0 4px 40px rgba(0,0,0,0.5);
+}
+
+.logo-wrap { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo-mark {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Mono', monospace;
+  font-weight: 700; font-size: 0.7rem; color: #fff;
+  letter-spacing: -0.02em; flex-shrink: 0;
+}
+.logo-text { font-size: 1.05rem; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+.logo-text span { color: var(--accent-light); }
+
+/* NAV LINKS */
+.nav-center {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.87rem;
+  font-weight: 500;
+  padding: 10px 14px;
+  border-radius: 7px;
+  transition: all 0.2s;
+  white-space: nowrap;
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: 'Outfit', sans-serif;
+}
+
+.nav-link:hover, .nav-item:hover > .nav-link {
+  color: var(--text);
+  background: rgba(255,255,255,0.05);
+}
+
+.nav-link .chevron {
+  width: 12px; height: 12px;
+  transition: transform 0.25s;
+  opacity: 0.5;
+}
+
+.nav-item:hover .chevron { transform: rotate(180deg); opacity: 1; }
+
+/* DROPDOWN */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  background: rgba(10,15,30,0.98);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 16px;
+  min-width: 220px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s cubic-bezier(0.16,1,0.3,1);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(37,99,255,0.1);
+}
+
+.nav-item:hover .dropdown {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateX(-50%) translateY(0);
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  text-decoration: none;
+  transition: all 0.18s;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background: rgba(37,99,255,0.1);
+}
+
+.dropdown-icon {
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+}
+
+.di-blue { background: rgba(37,99,255,0.15); }
+.di-teal { background: rgba(0,212,170,0.15); }
+.di-orange { background: rgba(255,107,53,0.15); }
+.di-gold { background: rgba(240,180,41,0.15); }
+.di-purple { background: rgba(139,92,246,0.15); }
+
+.dropdown-item-text .d-title {
+  font-size: 0.85rem; font-weight: 600; color: var(--text);
+  display: block; line-height: 1.2; margin-bottom: 2px;
+}
+.dropdown-item-text .d-sub {
+  font-size: 0.73rem; color: var(--muted);
+}
+
+.dropdown-divider { height: 1px; background: var(--border); margin: 8px 4px; }
+
+.dropdown-footer {
+  padding: 8px 12px;
+  font-size: 0.72rem;
+  color: var(--accent-light);
+  display: flex; align-items: center; gap: 6px;
+  font-weight: 600;
+}
+
+/* MEGA DROPDOWN */
+.mega-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  background: rgba(10,15,30,0.98);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 24px;
+  width: 680px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.16,1,0.3,1);
+  box-shadow: 0 24px 70px rgba(0,0,0,0.7), 0 0 0 1px rgba(37,99,255,0.1);
+}
+
+.nav-item:hover .mega-dropdown {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateX(-50%) translateY(0);
+}
+
+.mega-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.mega-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: all 0.18s;
+  cursor: pointer;
+}
+
+.mega-item:hover { background: rgba(37,99,255,0.08); border: none; }
+.mega-item .m-icon {
+  width: 42px; height: 42px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.15rem; flex-shrink: 0;
+}
+.mega-item .m-text .m-title {
+  font-size: 0.88rem; font-weight: 700; color: var(--text);
+  display: block; margin-bottom: 3px;
+}
+.mega-item .m-text .m-desc {
+  font-size: 0.75rem; color: var(--muted); line-height: 1.5;
+}
+.mega-item .m-price {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--accent2);
+  font-weight: 700;
+  margin-top: 4px;
+  display: block;
+}
+
+.mega-header {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0 4px;
+  margin-bottom: 10px;
+  grid-column: 1/-1;
+}
+
+.mega-bottom {
+  grid-column: 1/-1;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mega-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent); color: #fff;
+  padding: 10px 20px; border-radius: 8px;
+  font-size: 0.83rem; font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.mega-cta:hover { background: var(--accent-light); transform: translateY(-2px); }
+
+.mega-stat { text-align: center; }
+.mega-stat-val {
+  font-family: 'Space Mono', monospace;
+  font-size: 1.1rem; font-weight: 700; color: var(--accent-light); display: block;
+}
+.mega-stat-lbl { font-size: 0.68rem; color: var(--muted); }
+
+/* NAV RIGHT */
+.nav-right {
+  display: flex; align-items: center; gap: 10px;
+}
+
+.nav-wa-pill {
+  display: flex; align-items: center; gap: 7px;
+  background: rgba(37,211,102,0.1);
+  border: 1px solid rgba(37,211,102,0.2);
+  color: #25D366;
+  padding: 8px 14px;
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.nav-wa-pill:hover { background: rgba(37,211,102,0.18); transform: translateY(-1px); }
+.nav-wa-pill svg { width: 14px; height: 14px; }
+
+.nav-cta-btn {
+  background: var(--accent) !important;
+  color: #fff !important;
+  padding: 9px 20px !important;
+  border-radius: 7px !important;
+  font-weight: 600 !important;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px rgba(37,99,255,0.35);
+  display: inline-block;
+}
+.nav-cta-btn:hover {
+  background: var(--accent-light) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(37,99,255,0.45);
+}
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  transition: all 0.2s;
+}
+.hamburger:hover { border-color: var(--border-accent); }
+.hamburger span {
+  width: 20px; height: 2px;
+  background: var(--text); border-radius: 2px;
+  transition: all 0.25s;
+  display: block;
+}
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+/* MOBILE MENU */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 68px; left: 0; right: 0;
+  background: rgba(5,8,15,0.99);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+  z-index: 899;
+  padding: 20px;
+  max-height: calc(100vh - 68px);
+  overflow-y: auto;
+  transform: translateY(-10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s;
+}
+.mobile-menu.open {
+  display: block;
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: all;
+}
+.mob-section { margin-bottom: 24px; }
+.mob-section-title {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--accent2); margin-bottom: 10px; padding: 0 4px;
+}
+.mob-link {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px; border-radius: 10px;
+  text-decoration: none; color: var(--text);
+  transition: background 0.15s; margin-bottom: 4px;
+  font-size: 0.9rem;
+}
+.mob-link:hover { background: rgba(255,255,255,0.05); }
+.mob-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center; font-size: 1rem;
+}
+.mob-cta {
+  display: flex; gap: 10px; margin-top: 16px;
+}
+.mob-cta a {
+  flex: 1; text-align: center; padding: 13px;
+  border-radius: 9px; font-weight: 700; font-size: 0.88rem;
+  text-decoration: none;
+}
+.mob-cta-wa { background: #25D366; color: #fff; }
+.mob-cta-ig { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); color: #fff; }
+
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+.hero {
+  position: relative; z-index: 2;
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 100px 48px 60px;
+  max-width: 1280px; margin: 0 auto; gap: 60px;
+}
+.hero-left { flex: 1; }
+.hero-right { flex: 0 0 420px; display: flex; align-items: center; justify-content: center; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(37,99,255,0.1); border: 1px solid rgba(37,99,255,0.2);
+  color: var(--accent-light); padding: 7px 16px; border-radius: 100px;
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 24px; animation: fadeUp 0.6s ease both;
+}
+.pulse-dot {
+  width: 7px; height: 7px; background: var(--accent2); border-radius: 50%;
+  animation: pulseDot 1.8s ease infinite;
+}
+@keyframes pulseDot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.6)} }
+
+.hero h1 {
+  font-size: clamp(2.8rem, 5.5vw, 5rem); font-weight: 900;
+  line-height: 1.02; letter-spacing: -0.04em; margin-bottom: 20px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--accent-light), var(--accent2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero-desc {
+  font-size: 1.1rem; color: var(--muted); max-width: 520px;
+  line-height: 1.75; margin-bottom: 36px; font-weight: 400;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+.hero-actions {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  animation: fadeUp 0.6s 0.3s ease both; margin-bottom: 48px;
+}
+.btn-main {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--accent); color: #fff; padding: 15px 28px;
+  border-radius: 9px; font-weight: 700; font-size: 0.95rem;
+  text-decoration: none; transition: all 0.25s; box-shadow: 0 8px 30px rgba(37,99,255,0.35);
+}
+.btn-main:hover { background: var(--accent-light); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(37,99,255,0.45); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: 1px solid var(--border); color: var(--text); padding: 15px 28px;
+  border-radius: 9px; font-weight: 500; font-size: 0.95rem;
+  text-decoration: none; transition: all 0.25s; background: rgba(255,255,255,0.03);
+}
+.btn-ghost:hover { border-color: rgba(37,99,255,0.4); color: var(--accent-light); transform: translateY(-3px); }
+
+.hero-trust { display: flex; gap: 24px; animation: fadeUp 0.6s 0.4s ease both; flex-wrap: wrap; }
+.trust-item { display: flex; align-items: center; gap: 8px; font-size: 0.83rem; color: var(--muted); }
+.trust-icon {
+  width: 28px; height: 28px; border-radius: 6px;
+  background: var(--surface2); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; font-size: 0.9rem;
+}
+
+/* HERO CARD */
+.hero-card {
+  background: var(--surface); border: 1px solid var(--border-accent);
+  border-radius: 20px; padding: 32px; box-shadow: var(--glow-blue);
+  animation: fadeUp 0.6s 0.2s ease both; width: 100%; max-width: 380px;
+}
+.hero-card-title {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent-light); margin-bottom: 20px; display: flex; align-items: center; gap: 8px;
+}
+.hero-card-title::before { content: ''; width: 6px; height: 6px; background: var(--accent2); border-radius: 50%; }
+.service-pill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+.service-pill {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px 14px; font-size: 0.82rem; font-weight: 500; color: var(--text);
+  display: flex; align-items: center; gap: 8px; transition: all 0.2s;
+}
+.service-pill:hover { border-color: var(--border-accent); color: var(--accent-light); }
+.pill-icon { font-size: 1rem; }
+.card-divider { height: 1px; background: var(--border); margin: 20px 0; }
+.card-payment-info { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+.card-payment-info strong { color: var(--accent2); }
+.card-wa-mini {
+  display: flex; align-items: center; gap: 10px; margin-top: 16px;
+  background: rgba(37,211,102,0.08); border: 1px solid rgba(37,211,102,0.18);
+  border-radius: 9px; padding: 12px 14px; text-decoration: none; transition: all 0.2s;
+}
+.card-wa-mini:hover { background: rgba(37,211,102,0.14); transform: translateY(-2px); }
+.card-wa-mini svg { width: 18px; height: 18px; color: #25D366; }
+.card-wa-mini span { font-size: 0.83rem; font-weight: 600; color: #25D366; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+/* STATS */
+.stats-strip {
+  position: relative; z-index: 2;
+  background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 24px 48px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap;
+}
+.stat-block { text-align: center; padding: 8px 48px; border-right: 1px solid var(--border); }
+.stat-block:last-child { border-right: none; }
+.stat-val { font-family: 'Space Mono', monospace; font-size: 1.8rem; font-weight: 700; color: var(--accent-light); display: block; line-height: 1; margin-bottom: 4px; }
+.stat-lbl { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; font-weight: 500; }
+
+/* SECTION BASE */
+.section-wrap { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 96px 48px; }
+.eyebrow {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent2); margin-bottom: 10px; display: flex; align-items: center; gap: 10px;
+}
+.eyebrow::before { content: ''; width: 24px; height: 2px; background: var(--accent2); border-radius: 2px; }
+.section-h { font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 14px; }
+.section-p { color: var(--muted); font-size: 1rem; max-width: 480px; margin-bottom: 56px; font-weight: 400; line-height: 1.7; }
+
+/* SERVICES */
+.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.svc-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 30px 28px; transition: all 0.3s; position: relative; overflow: hidden; cursor: default;
+}
+.svc-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  opacity: 0; transition: opacity 0.3s; border-radius: 0 0 16px 16px;
+}
+.svc-card.blue::after { background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+.svc-card.teal::after { background: linear-gradient(90deg, var(--accent2), #00b4d8); }
+.svc-card.orange::after { background: linear-gradient(90deg, var(--accent3), var(--gold)); }
+.svc-card:hover { border-color: rgba(255,255,255,0.12); transform: translateY(-6px); box-shadow: 0 24px 50px rgba(0,0,0,0.4); }
+.svc-card:hover::after { opacity: 1; }
+.svc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+.svc-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+.svc-icon.blue { background: rgba(37,99,255,0.12); }
+.svc-icon.teal { background: rgba(0,212,170,0.12); }
+.svc-icon.orange { background: rgba(255,107,53,0.12); }
+.svc-icon.gold { background: rgba(240,180,41,0.12); }
+.svc-icon.purple { background: rgba(139,92,246,0.12); }
+.svc-icon.pink { background: rgba(236,72,153,0.12); }
+.svc-price-chip {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 8px;
+  padding: 6px 12px; font-family: 'Space Mono', monospace; font-size: 0.72rem;
+  color: var(--accent-light); font-weight: 700; white-space: nowrap;
+}
+.svc-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.02em; }
+.svc-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+.svc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { background: var(--surface2); border: 1px solid var(--border); border-radius: 5px; padding: 4px 10px; font-size: 0.72rem; color: var(--muted); font-weight: 500; }
+
+
+/* ══════════════════════════════════════════
+   GALERÍA VISUAL ── NUEVA SECCIÓN
+══════════════════════════════════════════ */
+.gallery-section {
+  position: relative; z-index: 2;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--surface) 30%, var(--surface) 70%, var(--bg) 100%);
+  padding: 100px 0;
+  overflow: hidden;
+}
+
+.gallery-section::before {
+  content: '';
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px; height: 500px;
+  background: radial-gradient(ellipse, rgba(37,99,255,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.gallery-header {
+  max-width: 1200px;
+  margin: 0 auto 56px;
+  padding: 0 48px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.gallery-header-left {}
+
+.gallery-filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 9px 18px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: 'Outfit', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.filter-btn:hover { border-color: rgba(37,99,255,0.4); color: var(--accent-light); }
+.filter-btn.active {
+  background: var(--accent);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(37,99,255,0.35);
+}
+
+/* MASONRY GRID */
+.gallery-masonry {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  columns: 4;
+  column-gap: 16px;
+}
+
+.g-card {
+  break-inside: avoid;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+  border: 1px solid var(--border);
+  group: true;
+}
+
+.g-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.6), 0 0 0 2px rgba(37,99,255,0.3);
+  border-color: rgba(37,99,255,0.4);
+  z-index: 10;
+}
+
+/* Fake images con gradientes y contenido visual */
+.g-visual {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Alturas variadas para efecto masonry */
+.g-card:nth-child(1) .g-visual { height: 260px; }
+.g-card:nth-child(2) .g-visual { height: 180px; }
+.g-card:nth-child(3) .g-visual { height: 320px; }
+.g-card:nth-child(4) .g-visual { height: 220px; }
+.g-card:nth-child(5) .g-visual { height: 200px; }
+.g-card:nth-child(6) .g-visual { height: 280px; }
+.g-card:nth-child(7) .g-visual { height: 160px; }
+.g-card:nth-child(8) .g-visual { height: 300px; }
+.g-card:nth-child(9) .g-visual { height: 240px; }
+.g-card:nth-child(10) .g-visual { height: 190px; }
+.g-card:nth-child(11) .g-visual { height: 270px; }
+.g-card:nth-child(12) .g-visual { height: 210px; }
+
+/* Fondos únicos para cada tarjeta */
+.gv-web { background: linear-gradient(135deg, #0a1628 0%, #0d2050 40%, #1a3a8a 100%); }
+.gv-ecom { background: linear-gradient(135deg, #061a1a 0%, #0a2e2e 40%, #004d4d 100%); }
+.gv-mkt { background: linear-gradient(135deg, #1a0a0a 0%, #2e1a0a 40%, #5c3200 100%); }
+.gv-ai { background: linear-gradient(135deg, #0d0a1a 0%, #1a0d3d 40%, #2d1473 100%); }
+.gv-host { background: linear-gradient(135deg, #0a0a1a 0%, #12124a 40%, #1e1e8a 100%); }
+.gv-video { background: linear-gradient(135deg, #1a0a10 0%, #3d0a22 40%, #7a0042 100%); }
+.gv-seo { background: linear-gradient(135deg, #0a1a0a 0%, #0a2e14 40%, #006622 100%); }
+.gv-bot { background: linear-gradient(135deg, #1a1a0a 0%, #3a3000 40%, #665500 100%); }
+.gv-design { background: linear-gradient(135deg, #1a0a1a 0%, #3d0a3d 40%, #7a007a 100%); }
+.gv-social { background: linear-gradient(135deg, #0a0a1a 0%, #1a1050 40%, #300090 100%); }
+.gv-landing { background: linear-gradient(135deg, #001a1a 0%, #003040 40%, #005070 100%); }
+.gv-mant { background: linear-gradient(135deg, #1a1208 0%, #3d2a00 40%, #663800 100%); }
+
+/* Decorative patterns */
+.gv-pattern {
+  position: absolute; inset: 0;
+  opacity: 0.08;
+}
+
+.gv-pattern-dots {
+  background-image: radial-gradient(circle, rgba(255,255,255,0.6) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.gv-pattern-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.gv-pattern-diag {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255,255,255,0.15) 0px,
+    rgba(255,255,255,0.15) 1px,
+    transparent 1px,
+    transparent 24px
+  );
+}
+
+/* Big icon in card */
+.gv-icon-wrap {
+  position: relative; z-index: 2;
+  width: 72px; height: 72px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+  margin-bottom: 12px;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s;
+}
+.g-card:hover .gv-icon-wrap {
+  transform: scale(1.1) rotate(-3deg);
+  background: rgba(255,255,255,0.12);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
+
+.gv-label {
+  position: relative; z-index: 2;
+  font-size: 0.88rem; font-weight: 700; color: rgba(255,255,255,0.9);
+  text-align: center; padding: 0 16px;
+  line-height: 1.3;
+}
+
+.gv-sublabel {
+  position: relative; z-index: 2;
+  font-size: 0.72rem; color: rgba(255,255,255,0.45);
+  margin-top: 4px; text-align: center;
+}
+
+/* Floating accent orbs in cards */
+.gv-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(30px);
+  pointer-events: none;
+}
+.gv-orb-1 { width: 120px; height: 120px; bottom: -30px; right: -30px; opacity: 0.3; }
+.gv-orb-2 { width: 80px; height: 80px; top: -20px; left: -20px; opacity: 0.2; }
+
+/* Decorative bar at bottom of card */
+.gv-bar {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  opacity: 0; transition: opacity 0.3s;
+}
+.g-card:hover .gv-bar { opacity: 1; }
+
+/* Card overlay on hover */
+.gv-overlay {
+  position: absolute; inset: 0; z-index: 5;
+  background: rgba(10,15,30,0.82);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 10px;
+  opacity: 0; transition: opacity 0.3s;
+  backdrop-filter: blur(4px);
+}
+.g-card:hover .gv-overlay { opacity: 1; }
+
+.gv-overlay-title {
+  font-size: 1rem; font-weight: 700; color: #fff; text-align: center;
+}
+.gv-overlay-sub {
+  font-size: 0.78rem; color: var(--muted); text-align: center; padding: 0 16px;
+}
+.gv-overlay-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent); color: #fff;
+  padding: 9px 20px; border-radius: 8px;
+  font-size: 0.8rem; font-weight: 700;
+  text-decoration: none; transition: all 0.2s; margin-top: 4px;
+}
+.gv-overlay-btn:hover { background: var(--accent-light); }
+
+/* Card footer */
+.g-card-footer {
+  background: var(--surface2);
+  border-top: 1px solid var(--border);
+  padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.gcf-tag {
+  font-size: 0.7rem; color: var(--muted); font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.07em;
+}
+.gcf-price {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem; color: var(--accent2); font-weight: 700;
+}
+
+/* MARQUEE STRIP */
+.marquee-section {
+  position: relative; z-index: 2;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 48px;
+  animation: marquee 20s linear infinite;
+  white-space: nowrap;
+}
+
+.marquee-track:hover { animation-play-state: paused; }
+
+.marquee-item {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 0.82rem; font-weight: 600; color: var(--muted);
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.marquee-item:hover { color: var(--text); }
+.marquee-item span { font-size: 1.1rem; }
+.marquee-dot { color: var(--accent); opacity: 0.4; font-size: 1.4rem; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* GALLERY CTA STRIP */
+.gallery-cta-strip {
+  max-width: 1200px; margin: 48px auto 0; padding: 0 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px; flex-wrap: wrap;
+}
+
+.gallery-cta-text h3 {
+  font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px;
+}
+.gallery-cta-text p { font-size: 0.88rem; color: var(--muted); }
+
+.gallery-cta-actions { display: flex; gap: 12px; }
+
+/* VIDEO SECTION */
+.video-block {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+  padding: 44px; margin-top: 32px;
+}
+.video-block-top {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 32px; flex-wrap: wrap;
+}
+.video-block h3 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+.video-note-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(240,180,41,0.08); border: 1px solid rgba(240,180,41,0.2);
+  color: var(--gold); padding: 10px 18px; border-radius: 9px;
+  font-size: 0.82rem; font-weight: 600; white-space: nowrap;
+}
+.pricing-row-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.p-cell {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 12px;
+  padding: 18px 12px; text-align: center; transition: all 0.25s;
+}
+.p-cell:hover, .p-cell.featured {
+  border-color: rgba(37,99,255,0.35); box-shadow: var(--glow-blue); transform: translateY(-4px);
+}
+.p-cell.featured { background: linear-gradient(135deg, rgba(37,99,255,0.08), rgba(0,212,170,0.05)); }
+.p-dur { font-family: 'Space Mono', monospace; font-size: 1rem; font-weight: 700; color: var(--text); display: block; margin-bottom: 2px; }
+.p-dur-lbl { font-size: 0.66rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 14px; }
+.p-price { font-family: 'Space Mono', monospace; font-size: 1.05rem; font-weight: 700; color: var(--accent-light); display: block; line-height: 1; margin-bottom: 2px; }
+.p-cell.featured .p-price { color: var(--accent2); }
+.p-cop { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.featured-badge { display: block; font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent2); margin-top: 6px; }
+.payment-bar {
+  margin-top: 24px; background: var(--surface2); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px 20px; display: flex; align-items: center; gap: 14px; font-size: 0.85rem; flex-wrap: wrap;
+}
+.payment-bar-icon { font-size: 1.3rem; flex-shrink: 0; }
+.payment-bar span b { color: var(--accent2); }
+
+/* PROCESS */
+.process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; position: relative; }
+.process-grid::before {
+  content: ''; position: absolute; top: 28px;
+  left: calc(12.5% + 12px); right: calc(12.5% + 12px);
+  height: 1px; background: linear-gradient(90deg, var(--accent), var(--accent2)); opacity: 0.3;
+}
+.proc-step { text-align: center; padding: 28px 16px; }
+.proc-num {
+  width: 56px; height: 56px; border-radius: 50%; background: var(--surface2);
+  border: 2px solid var(--border-accent); display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.9rem; color: var(--accent-light);
+  margin: 0 auto 20px; position: relative; z-index: 1; transition: all 0.3s;
+}
+.proc-step:hover .proc-num {
+  background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent;
+  color: #fff; box-shadow: var(--glow-blue);
+}
+.proc-step h4 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em; }
+.proc-step p { font-size: 0.83rem; color: var(--muted); line-height: 1.7; }
+
+/* CTA */
+.cta-wrap { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto 80px; padding: 0 48px; }
+.cta-inner {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%);
+  border: 1px solid var(--border-accent); border-radius: 24px; padding: 80px 64px;
+  text-align: center; position: relative; overflow: hidden; box-shadow: var(--glow-blue);
+}
+.cta-inner::before {
+  content: ''; position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+  width: 500px; height: 250px;
+  background: radial-gradient(ellipse, rgba(37,99,255,0.12) 0%, transparent 70%); pointer-events: none;
+}
+.cta-inner h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 16px; }
+.cta-inner h2 em { font-style: normal; background: linear-gradient(135deg, var(--accent-light), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.cta-inner p { color: var(--muted); max-width: 460px; margin: 0 auto 36px; font-size: 1.05rem; line-height: 1.7; }
+.cta-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.wa-btn-big {
+  display: inline-flex; align-items: center; gap: 12px; background: #25D366; color: #fff;
+  padding: 17px 36px; border-radius: 10px; font-weight: 700; font-size: 1rem;
+  text-decoration: none; transition: all 0.25s; box-shadow: 0 8px 30px rgba(37,211,102,0.3);
+}
+.wa-btn-big:hover { background: #20bd5a; transform: translateY(-4px); box-shadow: 0 16px 40px rgba(37,211,102,0.4); }
+.ig-btn-big {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); color: #fff;
+  padding: 17px 36px; border-radius: 10px; font-weight: 700; font-size: 1rem;
+  text-decoration: none; transition: all 0.25s; box-shadow: 0 8px 30px rgba(131,58,180,0.3);
+}
+.ig-btn-big:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(131,58,180,0.4); }
+
+/* FOOTER */
+footer { position: relative; z-index: 2; background: var(--surface); border-top: 1px solid var(--border); padding: 48px; }
+.footer-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.footer-brand .logo-wrap { margin-bottom: 10px; }
+.footer-brand p { font-size: 0.82rem; color: var(--muted); max-width: 280px; line-height: 1.6; }
+.footer-social { display: flex; gap: 10px; }
+.social-btn {
+  width: 42px; height: 42px; border-radius: 9px; background: var(--surface2); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; text-decoration: none;
+  font-size: 1.1rem; color: var(--muted); transition: all 0.2s;
+}
+.social-btn:hover { transform: translateY(-3px); }
+.social-btn.ig:hover { border-color: #fd1d1d; color: #fd1d1d; box-shadow: 0 0 20px rgba(253,29,29,0.2); }
+.social-btn.wa:hover { border-color: #25D366; color: #25D366; box-shadow: 0 0 20px rgba(37,211,102,0.2); }
+.footer-copy { font-size: 0.78rem; color: var(--muted); text-align: right; }
+.footer-copy a { color: var(--accent-light); text-decoration: none; }
+
+.section-divider { position: relative; z-index: 2; height: 1px; background: var(--border); max-width: 1200px; margin: 0 auto; }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .svc-grid { grid-template-columns: repeat(2, 1fr); }
+  .pricing-row-grid { grid-template-columns: repeat(3, 1fr); }
+  .process-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-grid::before { display: none; }
+  .hero { flex-direction: column; text-align: center; align-items: center; }
+  .hero-right { display: none; }
+  .gallery-masonry { columns: 3; }
+  .mega-dropdown { width: 480px; }
+}
+
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .nav-center, .nav-right .nav-wa-pill, .nav-right .nav-cta-btn { display: none; }
+  .hamburger { display: flex; }
+  .section-wrap { padding: 64px 20px; }
+  .svc-grid { grid-template-columns: 1fr; }
+  .pricing-row-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-grid { grid-template-columns: 1fr; }
+  .hero { padding: 100px 20px 60px; }
+  .stats-strip { padding: 20px; }
+  .stat-block { padding: 8px 20px; border-right: none; border-bottom: 1px solid var(--border); }
+  .stat-block:last-child { border-bottom: none; }
+  .video-block { padding: 28px 20px; }
+  .video-block-top { flex-direction: column; }
+  .cta-inner { padding: 48px 24px; }
+  .cta-wrap { padding: 0 20px; }
+  footer { padding: 40px 20px; }
+  .footer-inner { flex-direction: column; text-align: center; }
+  .footer-copy { text-align: center; }
+  .footer-social { justify-content: center; }
+  .gallery-masonry { columns: 2; }
+  .gallery-header { padding: 0 20px; flex-direction: column; align-items: flex-start; }
+  .gallery-cta-strip { flex-direction: column; padding: 0 20px; }
+  .gallery-cta-actions { flex-direction: column; width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .gallery-masonry { columns: 1; }
+  .pricing-row-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-layer">
+  <div class="bg-grid"></div>
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MEGA MENÚ ── NUEVA SECCIÓN
+══════════════════════════════════════════ -->
+<nav id="mainNav">
+  <a href="#" class="logo-wrap">
+    <div class="logo-mark">ADX</div>
+    <span class="logo-text">ADX <span>Solución Digital</span></span>
+  </a>
+
+  <ul class="nav-center">
+
+    <!-- SERVICIOS MEGA MENÚ -->
+    <li class="nav-item">
+      <span class="nav-link">
+        Servicios
+        <svg class="chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 4l4 4 4-4"/>
+        </svg>
+      </span>
+      <div class="mega-dropdown">
+        <div class="mega-grid">
+          <div class="mega-header">Desarrollo & Tecnología</div>
+          <a href="#servicios" class="mega-item">
+            <div class="m-icon di-blue">🌐</div>
+            <div class="m-text">
+              <span class="m-title">Desarrollo Web</span>
+              <span class="m-desc">Sitios profesionales, rápidos y optimizados</span>
+              <span class="m-price">Desde $350.000 COP</span>
+            </div>
+          </a>
+          <a href="#servicios" class="mega-item">
+            <div class="m-icon di-teal">🛒</div>
+            <div class="m-text">
+              <span class="m-title">E-commerce</span>
+              <span class="m-desc">Tiendas online con pasarela de pago</span>
+              <span class="m-price">Desde $600.000 COP</span>
+            </div>
+          </a>
+          <a href="#servicios" class="mega-item">
+            <div class="m-icon di-gold">🤖</div>
+            <div class="m-text">
+              <span class="m-title">Automatizaciones IA</span>
+              <span class="m-desc">Chatbots, flujos y WhatsApp Bots</span>
+              <span class="m-price">Cotizar</span>
+            </div>
+          </a>
+          <a href="#servicios" class="mega-item">
+            <div class="m-icon di-purple">🖥️</div>
+            <div class="m-text">
+              <span class="m-title">Hosting & Dominio</span>
+              <span class="m-desc">Alojamiento seguro con SSL gratis</span>
+              <span class="m-price">Desde $50.000/mes</span>
+            </div>
+          </a>
+
+          <div class="mega-header" style="margin-top:8px;">Marketing & Contenido</div>
+          <a href="#servicios" class="mega-item">
+            <div class="m-icon di-orange">📣</div>
+            <div class="m-text">
+              <span class="m-title">Marketing Digital</span>
+              <span class="m-desc">Redes sociales, pauta Meta y Google</span>
+              <span class="m-price">Desde $200.000/mes</span>
+            </div>
+          </a>
+          <a href="#videos" class="mega-item">
+            <div class="m-icon" style="background:rgba(236,72,153,0.15);">🎬</div>
+            <div class="m-text">
+              <span class="m-title">Videos con IA</span>
+              <span class="m-desc">Videos profesionales para redes y anuncios</span>
+              <span class="m-price">Desde $20.000 COP</span>
+            </div>
+          </a>
+          <a href="#servicios" class="mega-item">
+            <div class="m-icon di-teal">🔧</div>
+            <div class="m-text">
+              <span class="m-title">Mantenimiento Web</span>
+              <span class="m-desc">Soporte continuo y actualizaciones</span>
+              <span class="m-price">Desde $80.000/mes</span>
+            </div>
+          </a>
+          <a href="#galeria" class="mega-item">
+            <div class="m-icon di-blue">🖼️</div>
+            <div class="m-text">
+              <span class="m-title">Portafolio & Galería</span>
+              <span class="m-desc">Ejemplos de trabajos y proyectos</span>
+              <span class="m-price">Ver trabajos →</span>
+            </div>
+          </a>
+
+          <div class="mega-bottom">
+            <div style="display:flex;gap:32px;">
+              <div class="mega-stat"><span class="mega-stat-val">8+</span><span class="mega-stat-lbl">Servicios</span></div>
+              <div class="mega-stat"><span class="mega-stat-val">50%</span><span class="mega-stat-lbl">Anticipo</span></div>
+              <div class="mega-stat"><span class="mega-stat-val">24h</span><span class="mega-stat-lbl">Respuesta</span></div>
+            </div>
+            <a href="https://wa.me/573147304885?text=Hola!%20Me%20interesa%20un%20servicio%20de%20ADX" target="_blank" class="mega-cta">
+              💬 Cotizar ahora
+            </a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <!-- VIDEOS DROPDOWN -->
+    <li class="nav-item">
+      <a href="#videos" class="nav-link">
+        Videos IA
+        <svg class="chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 4l4 4 4-4"/>
+        </svg>
+      </a>
+      <div class="dropdown">
+        <a href="#videos" class="dropdown-item">
+          <div class="dropdown-icon di-purple">🎬</div>
+          <div class="dropdown-item-text">
+            <span class="d-title">Video 1 minuto</span>
+            <span class="d-sub">$20.000 COP</span>
+          </div>
+        </a>
+        <a href="#videos" class="dropdown-item">
+          <div class="dropdown-icon di-blue">🎥</div>
+          <div class="dropdown-item-text">
+            <span class="d-title">Video 3 minutos</span>
+            <span class="d-sub">$55.000 COP</span>
+          </div>
+        </a>
+        <a href="#videos" class="dropdown-item">
+          <div class="dropdown-icon" style="background:rgba(240,180,41,0.15);">⭐</div>
+          <div class="dropdown-item-text">
+            <span class="d-title">Video 5 minutos</span>
+            <span class="d-sub">$80.000 COP · Más popular</span>
+          </div>
+        </a>
+        <a href="#videos" class="dropdown-item">
+          <div class="dropdown-icon di-teal">🏢</div>
+          <div class="dropdown-item-text">
+            <span class="d-title">Video 10 minutos</span>
+            <span class="d-sub">$150.000 COP · Corporativo</span>
+          </div>
+        </a>
+        <div class="dropdown-divider"></div>
+        <div class="dropdown-footer">
+          💳 50% anticipo · Saldo al entregar
+        </div>
+      </div>
+    </li>
+
+    <!-- PROCESO DROPDOWN -->
+    <li class="nav-item">
+      <a href="#proceso" class="nav-link">
+        Cómo funciona
+        <svg class="chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 4l4 4 4-4"/>
+        </svg>
+      </a>
+      <div class="dropdown" style="min-width:200px;">
+        <a href="#proceso" class="dropdown-item">
+          <div class="dropdown-icon di-blue">💬</div>
+          <div class="dropdown-item-text">
+            <span class="d-title">1. Nos contactas</span>
+            <span class="d-sub">WhatsApp o Instagram</span>
+          </div>
+        </a>
+        <a href="#proceso" class="dropdown-item">
+          <div class="dropdown-icon di-teal">📋</div>
+          <div class="dropdown-item-text">
+            <span class="d-title">2. Tu cotización</span>
+            <span class="d-sub">Precio y tiempos exactos</span>
+          </div>
+        </a>
+        <a href="#proceso" class="dropdown-item">
+          <div class="dropdown-icon di-gold">💳</div>
+          <div class="dropdown-item-text">
+            <span class="d-title">3. Anticipo 50%</span>
+            <span class="d-sub">Iniciamos producción</span>
+          </div>
+        </a>
+        <a href="#proceso" class="dropdown-item">
+          <div class="dropdown-icon di-orange">✅</div>
+          <div class="dropdown-item-text">
+            <span class="d-title">4. Entrega y saldo</span>
+            <span class="d-sub">Recibes y apruebas</span>
+          </div>
+        </a>
+      </div>
+    </li>
+
+    <!-- GALERÍA LINK -->
+    <li class="nav-item">
+      <a href="#galeria" class="nav-link">Galería</a>
+    </li>
+
+    <!-- CONTACTO LINK -->
+    <li class="nav-item">
+      <a href="#contacto" class="nav-link">Contacto</a>
+    </li>
+
+  </ul>
+
+  <div class="nav-right">
+    <a href="https://wa.me/573147304885" target="_blank" class="nav-wa-pill">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      314 730 4885
+    </a>
+    <a href="#contacto" class="nav-cta-btn">Cotizar ahora</a>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mob-section">
+    <div class="mob-section-title">Desarrollo & Tecnología</div>
+    <a href="#servicios" class="mob-link" onclick="closeMenu()">
+      <div class="mob-icon di-blue">🌐</div> Desarrollo Web — desde $350.000
+    </a>
+    <a href="#servicios" class="mob-link" onclick="closeMenu()">
+      <div class="mob-icon di-teal">🛒</div> E-commerce — desde $600.000
+    </a>
+    <a href="#servicios" class="mob-link" onclick="closeMenu()">
+      <div class="mob-icon di-gold">🤖</div> Automatizaciones IA — Cotizar
+    </a>
+    <a href="#servicios" class="mob-link" onclick="closeMenu()">
+      <div class="mob-icon di-purple">🖥️</div> Hosting & Dominio — desde $50.000/mes
+    </a>
+  </div>
+  <div class="mob-section">
+    <div class="mob-section-title">Marketing & Contenido</div>
+    <a href="#servicios" class="mob-link" onclick="closeMenu()">
+      <div class="mob-icon di-orange">📣</div> Marketing Digital — desde $200.000/mes
+    </a>
+    <a href="#videos" class="mob-link" onclick="closeMenu()">
+      <div class="mob-icon" style="background:rgba(236,72,153,0.15);">🎬</div> Videos con IA — desde $20.000
+    </a>
+    <a href="#servicios" class="mob-link" onclick="closeMenu()">
+      <div class="mob-icon di-teal">🔧</div> Mantenimiento Web — desde $80.000/mes
+    </a>
+  </div>
+  <div class="mob-section">
+    <div class="mob-section-title">Secciones</div>
+    <a href="#galeria" class="mob-link" onclick="closeMenu()">
+      <div class="mob-icon di-blue">🖼️</div> Galería de trabajos
+    </a>
+    <a href="#proceso" class="mob-link" onclick="closeMenu()">
+      <div class="mob-icon di-teal">⚙️</div> Cómo trabajamos
+    </a>
+    <a href="#contacto" class="mob-link" onclick="closeMenu()">
+      <div class="mob-icon di-orange">💬</div> Contacto
+    </a>
+  </div>
+  <div class="mob-cta">
+    <a href="https://wa.me/573147304885?text=Hola!%20Me%20interesa%20un%20servicio%20de%20ADX" target="_blank" class="mob-cta-wa">💬 WhatsApp</a>
+    <a href="https://www.instagram.com/andydav.x/" target="_blank" class="mob-cta-ig">📸 Instagram</a>
+  </div>
+</div>
+
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">
+      <div class="pulse-dot"></div>
+      Soporte técnico integral · Colombia
+    </div>
+    <h1>Tu aliado<br>digital<br><em>de confianza</em></h1>
+    <p class="hero-desc">Desarrollo web, marketing digital, videos con IA, automatizaciones, hosting y mantenimiento. Todo lo que tu negocio necesita en un solo lugar.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/573147304885?text=Hola!%20Me%20interesa%20un%20servicio%20de%20ADX%20Soluci%C3%B3n%20Digital" target="_blank" class="btn-main">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Hablar por WhatsApp
+      </a>
+      <a href="#servicios" class="btn-ghost">Ver todos los servicios →</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><div class="trust-icon">✅</div> 50% anticipo para iniciar</div>
+      <div class="trust-item"><div class="trust-icon">🇨🇴</div> Precios en COP</div>
+      <div class="trust-item"><div class="trust-icon">⚡</div> Respuesta rápida</div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-title">Nuestros servicios</div>
+      <div class="service-pill-grid">
+        <div class="service-pill"><span class="pill-icon">🌐</span> Web</div>
+        <div class="service-pill"><span class="pill-icon">📣</span> Marketing</div>
+        <div class="service-pill"><span class="pill-icon">🎬</span> Videos IA</div>
+        <div class="service-pill"><span class="pill-icon">🤖</span> Automización</div>
+        <div class="service-pill"><span class="pill-icon">🛒</span> E-commerce</div>
+        <div class="service-pill"><span class="pill-icon">🖥️</span> Hosting</div>
+        <div class="service-pill"><span class="pill-icon">🔧</span> Soporte</div>
+        <div class="service-pill"><span class="pill-icon">🛡️</span> Mantenim.</div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="card-payment-info">
+        Se trabaja con <strong>50% de anticipo</strong> y el saldo al entregar. Aceptamos Nequi · Bancolombia · Transferencia.
+      </div>
+      <a href="https://wa.me/573147304885?text=Hola!%20Quiero%20cotizar%20con%20ADX%20Soluci%C3%B3n%20Digital" target="_blank" class="card-wa-mini">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span>314 730 4885 · Cotizar ahora</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-block"><span class="stat-val">8+</span><span class="stat-lbl">Servicios disponibles</span></div>
+  <div class="stat-block"><span class="stat-val">50%</span><span class="stat-lbl">Anticipo para iniciar</span></div>
+  <div class="stat-block"><span class="stat-val">24h</span><span class="stat-lbl">Tiempo de respuesta</span></div>
+  <div class="stat-block"><span class="stat-val">100%</span><span class="stat-lbl">Compromiso garantizado</span></div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     MARQUEE ── Banda animada de servicios
+══════════════════════════════════════════ -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack">
+    <!-- Items duplicados para loop infinito -->
+    <div class="marquee-item"><span>🌐</span> Desarrollo Web</div>
+    <div class="marquee-dot">·</div>
+    <div class="marquee-item"><span>🛒</span> E-commerce</div>
+    <div class="marquee-dot">·</div>
+    <div class="marquee-item"><span>🎬</span> Videos con IA</div>
+    <div class="marquee-dot">·</div>
+    <div class="marquee-item"><span>🤖</span> Automatizaciones</div>
+    <div class="marquee-dot">·</div>
+    <div class="marquee-item"><span>📣</span> Marketing Digital</div>
+    <div class="marquee-dot">·</div>
+    <div class="marquee-item"><span>🖥️</span> Hosting & Dominio</div>
+    <div class="marquee-dot">·</div>
+    <div class="marquee-item"><span>🔧</span> Mantenimiento Web</div>
+    <div class="marquee-dot">·</div>
+    <div class="marquee-item"><span>💳</span> Nequi · Bancolombia</div>
+    <div class="marquee-dot">·</div>
+    <div class="marquee-item"><span>🇨🇴</span> Precios en COP</div>
+    <div class="marquee-dot">·</div>
+    <!-- Duplicado -->
+    <div class="marquee-item"><span>🌐</span> Desarrollo Web</div>
+    <div class="marquee-dot">·</div>
+    <div class="marquee-item"><span>🛒</span> E-commerce</div>
+    <div class="marquee-dot">·</div>
+    <div class="marquee-item"><span>🎬</span> Videos con IA</div>
+    <div class="marquee-dot">·</div>
+    <div class="marquee-item"><span>🤖</span> Automatizaciones</div>
+    <div class="marquee-dot">·</div>
+    <div class="marquee-item"><span>📣</span> Marketing Digital</div>
+    <div class="marquee-dot">·</div>
+    <div class="marquee-item"><span>🖥️</span> Hosting & Dominio</div>
+    <div class="marquee-dot">·</div>
+    <div class="marquee-item"><span>🔧</span> Mantenimiento Web</div>
+    <div class="marquee-dot">·</div>
+    <div class="marquee-item"><span>💳</span> Nequi · Bancolombia</div>
+    <div class="marquee-dot">·</div>
+    <div class="marquee-item"><span>🇨🇴</span> Precios en COP</div>
+    <div class="marquee-dot">·</div>
+  </div>
+</div>
+
+
+<!-- SERVICIOS -->
+<div class="section-wrap" id="servicios">
+  <div class="eyebrow">Lo que hacemos</div>
+  <h2 class="section-h">Soluciones digitales<br>para cada necesidad</h2>
+  <p class="section-p">Desde crear tu presencia digital hasta mantenerla y hacerla crecer. Soporte técnico integral para tu negocio.</p>
+
+  <div class="svc-grid">
+    <div class="svc-card blue">
+      <div class="svc-top">
+        <div class="svc-icon blue">🌐</div>
+        <div class="svc-price-chip">Desde $350.000</div>
+      </div>
+      <h3>Desarrollo Web</h3>
+      <p>Páginas web profesionales, rápidas y optimizadas. Desde sitios corporativos hasta portales completos con diseño personalizado.</p>
+      <div class="svc-tags"><span class="tag">Landing pages</span><span class="tag">Sitios corporativos</span><span class="tag">SEO básico</span><span class="tag">Responsive</span></div>
+    </div>
+    <div class="svc-card teal">
+      <div class="svc-top">
+        <div class="svc-icon teal">🛒</div>
+        <div class="svc-price-chip">Desde $600.000</div>
+      </div>
+      <h3>E-commerce</h3>
+      <p>Tiendas online completas para vender tus productos 24/7 con pasarela de pago, catálogo y panel de administración.</p>
+      <div class="svc-tags"><span class="tag">Carrito de compras</span><span class="tag">Pagos online</span><span class="tag">Catálogo ilimitado</span><span class="tag">Admin panel</span></div>
+    </div>
+    <div class="svc-card orange">
+      <div class="svc-top">
+        <div class="svc-icon orange">📣</div>
+        <div class="svc-price-chip">Desde $200.000/mes</div>
+      </div>
+      <h3>Marketing Digital</h3>
+      <p>Estrategias de redes sociales, pauta publicitaria y gestión de contenido para que tu marca llegue a más clientes.</p>
+      <div class="svc-tags"><span class="tag">Redes sociales</span><span class="tag">Pauta Meta/Google</span><span class="tag">Diseño de contenido</span><span class="tag">Reportes</span></div>
+    </div>
+    <div class="svc-card blue">
+      <div class="svc-top">
+        <div class="svc-icon gold">🤖</div>
+        <div class="svc-price-chip">Cotizar</div>
+      </div>
+      <h3>Automatizaciones con IA</h3>
+      <p>Automatiza procesos repetitivos de tu negocio con inteligencia artificial. Chatbots, flujos automáticos y más.</p>
+      <div class="svc-tags"><span class="tag">Chatbots IA</span><span class="tag">Flujos automáticos</span><span class="tag">Integración de APIs</span><span class="tag">WhatsApp Bot</span></div>
+    </div>
+    <div class="svc-card teal">
+      <div class="svc-top">
+        <div class="svc-icon purple">🖥️</div>
+        <div class="svc-price-chip">Desde $50.000/mes</div>
+      </div>
+      <h3>Hosting & Dominio</h3>
+      <p>Planes de alojamiento web rápidos, seguros y con soporte incluido. Tu sitio siempre en línea con máxima disponibilidad.</p>
+      <div class="svc-tags"><span class="tag">Hosting SSD</span><span class="tag">SSL gratuito</span><span class="tag">Correos corporativos</span><span class="tag">Backups</span></div>
+    </div>
+    <div class="svc-card orange">
+      <div class="svc-top">
+        <div class="svc-icon pink">🔧</div>
+        <div class="svc-price-chip">Desde $80.000/mes</div>
+      </div>
+      <h3>Mantenimiento Web</h3>
+      <p>Mantenimiento preventivo y correctivo para que tu sitio siempre funcione perfecto. Actualizaciones y soporte técnico continuo.</p>
+      <div class="svc-tags"><span class="tag">Preventivo</span><span class="tag">Correctivo</span><span class="tag">Actualizaciones</span><span class="tag">Soporte técnico</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+
+<!-- ══════════════════════════════════════════
+     GALERÍA VISUAL ── NUEVA SECCIÓN
+══════════════════════════════════════════ -->
+<div class="gallery-section" id="galeria">
+
+  <div class="gallery-header">
+    <div class="gallery-header-left">
+      <div class="eyebrow" style="margin-bottom:8px;">Portafolio de servicios</div>
+      <h2 class="section-h" style="margin-bottom:6px;">Trabajos que <em style="font-style:normal;background:linear-gradient(135deg,var(--accent-light),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">hablan por sí solos</em></h2>
+      <p style="color:var(--muted);font-size:0.95rem;margin:0;">Cada proyecto diseñado para hacer crecer tu negocio digital.</p>
+    </div>
+    <div class="gallery-filter-bar">
+      <button class="filter-btn active" onclick="filterGallery('todos', this)">Todos</button>
+      <button class="filter-btn" onclick="filterGallery('web', this)">Web</button>
+      <button class="filter-btn" onclick="filterGallery('marketing', this)">Marketing</button>
+      <button class="filter-btn" onclick="filterGallery('video', this)">Videos</button>
+      <button class="filter-btn" onclick="filterGallery('ia', this)">IA & Bots</button>
+    </div>
+  </div>
+
+  <!-- MASONRY GRID -->
+  <div class="gallery-masonry" id="galleryGrid">
+
+    <!-- Card 1 -->
+    <div class="g-card" data-category="web">
+      <div class="g-visual gv-web">
+        <div class="gv-pattern gv-pattern-grid"></div>
+        <div class="gv-orb gv-orb-1" style="background:#2563ff;"></div>
+        <div class="gv-orb gv-orb-2" style="background:#00d4aa;"></div>
+        <div class="gv-icon-wrap">🌐</div>
+        <div class="gv-label">Sitio Web Corporativo</div>
+        <div class="gv-sublabel">Landing Page · Responsive</div>
+        <div class="gv-overlay">
+          <div class="gv-overlay-title">Desarrollo Web</div>
+          <div class="gv-overlay-sub">Páginas profesionales optimizadas para SEO y conversión</div>
+          <a href="https://wa.me/573147304885?text=Hola!%20Quiero%20un%20sitio%20web" target="_blank" class="gv-overlay-btn">Cotizar este servicio</a>
+        </div>
+        <div class="gv-bar" style="background:linear-gradient(90deg,var(--accent),var(--accent2));"></div>
+      </div>
+      <div class="g-card-footer">
+        <span class="gcf-tag">Desarrollo Web</span>
+        <span class="gcf-price">Desde $350.000</span>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="g-card" data-category="marketing">
+      <div class="g-visual gv-mkt">
+        <div class="gv-pattern gv-pattern-dots"></div>
+        <div class="gv-orb gv-orb-1" style="background:#ff6b35;"></div>
+        <div class="gv-icon-wrap">📣</div>
+        <div class="gv-label">Campaña en Redes</div>
+        <div class="gv-sublabel">Meta Ads · Instagram</div>
+        <div class="gv-overlay">
+          <div class="gv-overlay-title">Marketing Digital</div>
+          <div class="gv-overlay-sub">Campañas de pauta que generan clientes reales</div>
+          <a href="https://wa.me/573147304885?text=Hola!%20Quiero%20marketing%20digital" target="_blank" class="gv-overlay-btn">Cotizar campaña</a>
+        </div>
+        <div class="gv-bar" style="background:linear-gradient(90deg,var(--accent3),var(--gold));"></div>
+      </div>
+      <div class="g-card-footer">
+        <span class="gcf-tag">Marketing</span>
+        <span class="gcf-price">$200.000/mes</span>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="g-card" data-category="video">
+      <div class="g-visual gv-video">
+        <div class="gv-pattern gv-pattern-diag"></div>
+        <div class="gv-orb gv-orb-1" style="background:#ec4899;"></div>
+        <div class="gv-orb gv-orb-2" style="background:#f0b429;"></div>
+        <div class="gv-icon-wrap">🎬</div>
+        <div class="gv-label">Video Publicitario con IA</div>
+        <div class="gv-sublabel">Guión · Música · Edición</div>
+        <div class="gv-overlay">
+          <div class="gv-overlay-title">Videos con IA</div>
+          <div class="gv-overlay-sub">Videos profesionales para redes sociales y publicidad</div>
+          <a href="https://wa.me/573147304885?text=Hola!%20Quiero%20un%20video%20con%20IA" target="_blank" class="gv-overlay-btn">Ver precios</a>
+        </div>
+        <div class="gv-bar" style="background:linear-gradient(90deg,#ec4899,#f0b429);"></div>
+      </div>
+      <div class="g-card-footer">
+        <span class="gcf-tag">Video IA</span>
+        <span class="gcf-price">Desde $20.000</span>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="g-card" data-category="web">
+      <div class="g-visual gv-ecom">
+        <div class="gv-pattern gv-pattern-grid"></div>
+        <div class="gv-orb gv-orb-1" style="background:#00d4aa;"></div>
+        <div class="gv-icon-wrap">🛒</div>
+        <div class="gv-label">Tienda Online</div>
+        <div class="gv-sublabel">E-commerce · Pagos Online</div>
+        <div class="gv-overlay">
+          <div class="gv-overlay-title">E-commerce Completo</div>
+          <div class="gv-overlay-sub">Vende tus productos 24/7 con catálogo y carrito</div>
+          <a href="https://wa.me/573147304885?text=Hola!%20Quiero%20una%20tienda%20online" target="_blank" class="gv-overlay-btn">Cotizar tienda</a>
+        </div>
+        <div class="gv-bar" style="background:linear-gradient(90deg,var(--accent2),#00b4d8);"></div>
+      </div>
+      <div class="g-card-footer">
+        <span class="gcf-tag">E-commerce</span>
+        <span class="gcf-price">Desde $600.000</span>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="g-card" data-category="ia">
+      <div class="g-visual gv-ai">
+        <div class="gv-pattern gv-pattern-dots"></div>
+        <div class="gv-orb gv-orb-1" style="background:#8b5cf6;"></div>
+        <div class="gv-orb gv-orb-2" style="background:#2563ff;"></div>
+        <div class="gv-icon-wrap">🤖</div>
+        <div class="gv-label">Bot de WhatsApp</div>
+        <div class="gv-sublabel">Respuestas automáticas 24/7</div>
+        <div class="gv-overlay">
+          <div class="gv-overlay-title">Automatización IA</div>
+          <div class="gv-overlay-sub">Chatbots inteligentes que atienden a tus clientes</div>
+          <a href="https://wa.me/573147304885?text=Hola!%20Quiero%20un%20chatbot" target="_blank" class="gv-overlay-btn">Cotizar bot</a>
+        </div>
+        <div class="gv-bar" style="background:linear-gradient(90deg,#8b5cf6,#2563ff);"></div>
+      </div>
+      <div class="g-card-footer">
+        <span class="gcf-tag">IA & Bots</span>
+        <span class="gcf-price">Cotizar</span>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="g-card" data-category="marketing">
+      <div class="g-visual gv-seo">
+        <div class="gv-pattern gv-pattern-diag"></div>
+        <div class="gv-orb gv-orb-1" style="background:#00d4aa;"></div>
+        <div class="gv-icon-wrap">📈</div>
+        <div class="gv-label">Posicionamiento SEO</div>
+        <div class="gv-sublabel">Google · Visibilidad orgánica</div>
+        <div class="gv-overlay">
+          <div class="gv-overlay-title">SEO & Visibilidad</div>
+          <div class="gv-overlay-sub">Aparece primero en Google y consigue más clientes</div>
+          <a href="https://wa.me/573147304885?text=Hola!%20Quiero%20mejorar%20mi%20SEO" target="_blank" class="gv-overlay-btn">Cotizar SEO</a>
+        </div>
+        <div class="gv-bar" style="background:linear-gradient(90deg,#00d4aa,#00b4d8);"></div>
+      </div>
+      <div class="g-card-footer">
+        <span class="gcf-tag">SEO</span>
+        <span class="gcf-price">Incluido en web</span>
+      </div>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="g-card" data-category="ia">
+      <div class="g-visual gv-bot">
+        <div class="gv-pattern gv-pattern-grid"></div>
+        <div class="gv-orb gv-orb-1" style="background:#f0b429;"></div>
+        <div class="gv-icon-wrap">⚙️</div>
+        <div class="gv-label">Flujos Automáticos</div>
+        <div class="gv-sublabel">Zapier · Make · n8n</div>
+        <div class="gv-overlay">
+          <div class="gv-overlay-title">Automatización de Procesos</div>
+          <div class="gv-overlay-sub">Conecta tus apps y automatiza tareas repetitivas</div>
+          <a href="https://wa.me/573147304885?text=Hola!%20Quiero%20automatizaciones" target="_blank" class="gv-overlay-btn">Cotizar flujo</a>
+        </div>
+        <div class="gv-bar" style="background:linear-gradient(90deg,#f0b429,#ff6b35);"></div>
+      </div>
+      <div class="g-card-footer">
+        <span class="gcf-tag">Automatización</span>
+        <span class="gcf-price">Cotizar</span>
+      </div>
+    </div>
+
+    <!-- Card 8 -->
+    <div class="g-card" data-category="video">
+      <div class="g-visual gv-design">
+        <div class="gv-pattern gv-pattern-dots"></div>
+        <div class="gv-orb gv-orb-1" style="background:#ec4899;"></div>
+        <div class="gv-orb gv-orb-2" style="background:#8b5cf6;"></div>
+        <div class="gv-icon-wrap">✨</div>
+        <div class="gv-label">Video para Reels & TikTok</div>
+        <div class="gv-sublabel">Vertical · Tendencias · Viral</div>
+        <div class="gv-overlay">
+          <div class="gv-overlay-title">Contenido para Redes</div>
+          <div class="gv-overlay-sub">Videos verticales optimizados para Instagram y TikTok</div>
+          <a href="https://wa.me/573147304885?text=Hola!%20Quiero%20videos%20para%20redes" target="_blank" class="gv-overlay-btn">Ver precios</a>
+        </div>
+        <div class="gv-bar" style="background:linear-gradient(90deg,#ec4899,#8b5cf6);"></div>
+      </div>
+      <div class="g-card-footer">
+        <span class="gcf-tag">Reels & TikTok</span>
+        <span class="gcf-price">Desde $20.000</span>
+      </div>
+    </div>
+
+    <!-- Card 9 -->
+    <div class="g-card" data-category="web">
+      <div class="g-visual gv-host">
+        <div class="gv-pattern gv-pattern-grid"></div>
+        <div class="gv-orb gv-orb-1" style="background:#2563ff;"></div>
+        <div class="gv-icon-wrap">🖥️</div>
+        <div class="gv-label">Hosting Profesional</div>
+        <div class="gv-sublabel">SSL · Backups · Correos</div>
+        <div class="gv-overlay">
+          <div class="gv-overlay-title">Hosting & Dominio</div>
+          <div class="gv-overlay-sub">Tu sitio siempre en línea con máxima velocidad y seguridad</div>
+          <a href="https://wa.me/573147304885?text=Hola!%20Quiero%20hosting" target="_blank" class="gv-overlay-btn">Contratar hosting</a>
+        </div>
+        <div class="gv-bar" style="background:linear-gradient(90deg,#2563ff,var(--accent2));"></div>
+      </div>
+      <div class="g-card-footer">
+        <span class="gcf-tag">Hosting</span>
+        <span class="gcf-price">$50.000/mes</span>
+      </div>
+    </div>
+
+    <!-- Card 10 -->
+    <div class="g-card" data-category="marketing">
+      <div class="g-visual gv-social">
+        <div class="gv-pattern gv-pattern-diag"></div>
+        <div class="gv-orb gv-orb-1" style="background:#4f83ff;"></div>
+        <div class="gv-icon-wrap">📱</div>
+        <div class="gv-label">Gestión de Redes</div>
+        <div class="gv-sublabel">Instagram · Facebook · TikTok</div>
+        <div class="gv-overlay">
+          <div class="gv-overlay-title">Community Manager</div>
+          <div class="gv-overlay-sub">Gestión completa de tus redes con contenido de calidad</div>
+          <a href="https://wa.me/573147304885?text=Hola!%20Quiero%20gestión%20de%20redes" target="_blank" class="gv-overlay-btn">Cotizar gestión</a>
+        </div>
+        <div class="gv-bar" style="background:linear-gradient(90deg,#4f83ff,var(--accent2));"></div>
+      </div>
+      <div class="g-card-footer">
+        <span class="gcf-tag">Redes Sociales</span>
+        <span class="gcf-price">$200.000/mes</span>
+      </div>
+    </div>
+
+    <!-- Card 11 -->
+    <div class="g-card" data-category="web">
+      <div class="g-visual gv-landing">
+        <div class="gv-pattern gv-pattern-dots"></div>
+        <div class="gv-orb gv-orb-1" style="background:#00d4aa;"></div>
+        <div class="gv-icon-wrap">🎯</div>
+        <div class="gv-label">Landing Page de Ventas</div>
+        <div class="gv-sublabel">Alta conversión · Diseño pro</div>
+        <div class="gv-overlay">
+          <div class="gv-overlay-title">Landing Page</div>
+          <div class="gv-overlay-sub">Páginas diseñadas para convertir visitantes en clientes</div>
+          <a href="https://wa.me/573147304885?text=Hola!%20Quiero%20una%20landing%20page" target="_blank" class="gv-overlay-btn">Cotizar landing</a>
+        </div>
+        <div class="gv-bar" style="background:linear-gradient(90deg,var(--accent2),#00b4d8);"></div>
+      </div>
+      <div class="g-card-footer">
+        <span class="gcf-tag">Landing Page</span>
+        <span class="gcf-price">Desde $350.000</span>
+      </div>
+    </div>
+
+    <!-- Card 12 -->
+    <div class="g-card" data-category="web">
+      <div class="g-visual gv-mant">
+        <div class="gv-pattern gv-pattern-grid"></div>
+        <div class="gv-orb gv-orb-1" style="background:#ff6b35;"></div>
+        <div class="gv-icon-wrap">🛡️</div>
+        <div class="gv-label">Mantenimiento & Soporte</div>
+        <div class="gv-sublabel">Actualizaciones · Seguridad</div>
+        <div class="gv-overlay">
+          <div class="gv-overlay-title">Plan de Mantenimiento</div>
+          <div class="gv-overlay-sub">Mantenemos tu sitio siempre actualizado y seguro</div>
+          <a href="https://wa.me/573147304885?text=Hola!%20Quiero%20mantenimiento%20web" target="_blank" class="gv-overlay-btn">Contratar plan</a>
+        </div>
+        <div class="gv-bar" style="background:linear-gradient(90deg,#ff6b35,var(--gold));"></div>
+      </div>
+      <div class="g-card-footer">
+        <span class="gcf-tag">Mantenimiento</span>
+        <span class="gcf-price">$80.000/mes</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- GALLERY CTA -->
+  <div class="gallery-cta-strip">
+    <div class="gallery-cta-text">
+      <h3>¿Te gustó lo que viste?</h3>
+      <p>Hablemos de tu proyecto. Cotización sin costo en menos de 24 horas.</p>
+    </div>
+    <div class="gallery-cta-actions">
+      <a href="https://wa.me/573147304885?text=Hola!%20Vi%20la%20galería%20y%20quiero%20cotizar" target="_blank" class="btn-main">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Cotizar por WhatsApp
+      </a>
+      <a href="https://www.instagram.com/andydav.x/" target="_blank" class="btn-ghost">Ver Instagram →</a>
+    </div>
+  </div>
+
+</div>
+
+<div class="section-divider"></div>
+
+<!-- VIDEOS -->
+<div class="section-wrap" id="videos">
+  <div class="eyebrow">Creación de videos</div>
+  <h2 class="section-h">Videos profesionales<br>con IA para tu negocio</h2>
+  <p class="section-p">Videos impactantes para redes sociales, publicidad y presentación de productos. El precio varía según la duración.</p>
+
+  <div class="video-block">
+    <div class="video-block-top">
+      <div>
+        <h3>🎬 Precios por duración</h3>
+        <p style="color:var(--muted);font-size:0.88rem;margin-top:6px;">Todos incluyen guion, producción, música y revisiones</p>
+      </div>
+      <div class="video-note-pill">💳 50% anticipo · Saldo al entregar</div>
+    </div>
+    <div class="pricing-row-grid">
+      <div class="p-cell"><span class="p-dur">1 min</span><span class="p-dur-lbl">Video corto</span><span class="p-price">$20.000</span><span class="p-cop">COP</span></div>
+      <div class="p-cell"><span class="p-dur">2 min</span><span class="p-dur-lbl">Redes sociales</span><span class="p-price">$35.000</span><span class="p-cop">COP</span></div>
+      <div class="p-cell"><span class="p-dur">3 min</span><span class="p-dur-lbl">Presentación</span><span class="p-price">$55.000</span><span class="p-cop">COP</span></div>
+      <div class="p-cell featured"><span class="p-dur">5 min</span><span class="p-dur-lbl">⭐ Más popular</span><span class="p-price">$80.000</span><span class="p-cop">COP</span><span class="featured-badge">★ Recomendado</span></div>
+      <div class="p-cell"><span class="p-dur">8 min</span><span class="p-dur-lbl">Corporativo</span><span class="p-price">$120.000</span><span class="p-cop">COP</span></div>
+      <div class="p-cell"><span class="p-dur">10 min</span><span class="p-dur-lbl">Completo</span><span class="p-price">$150.000</span><span class="p-cop">COP</span></div>
+    </div>
+    <div class="payment-bar">
+      <span class="payment-bar-icon">💳</span>
+      <span>Aceptamos <b>Nequi</b>, <b>Bancolombia</b> y transferencia bancaria · Pago del <b>50% para iniciar</b>, saldo restante al entregar el video finalizado.</span>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- PROCESO -->
+<div class="section-wrap" id="proceso">
+  <div class="eyebrow">Cómo trabajamos</div>
+  <h2 class="section-h">Proceso simple<br>y sin sorpresas</h2>
+  <p class="section-p">Desde el primer mensaje hasta la entrega final, todo es claro, transparente y profesional.</p>
+  <div class="process-grid">
+    <div class="proc-step"><div class="proc-num">01</div><h4>Nos contactas</h4><p>Escríbenos por WhatsApp o Instagram. Cuéntanos tu proyecto y qué necesitas para tu negocio.</p></div>
+    <div class="proc-step"><div class="proc-num">02</div><h4>Recibe tu cotización</h4><p>Te enviamos una propuesta detallada con el precio exacto, tiempos de entrega y qué incluye el servicio.</p></div>
+    <div class="proc-step"><div class="proc-num">03</div><h4>Anticipo del 50%</h4><p>Con el pago del 50% de anticipo iniciamos inmediatamente la producción de tu proyecto.</p></div>
+    <div class="proc-step"><div class="proc-num">04</div><h4>Entrega y saldo</h4><p>Recibes tu proyecto terminado, apruebas y cancelas el saldo. Listo para usar.</p></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-wrap" id="contacto">
+  <div class="cta-inner">
+    <h2>¿Listo para llevar tu<br>negocio al <em>siguiente nivel</em>?</h2>
+    <p>Escríbenos hoy y te asesoramos sin costo. Encuentra el servicio perfecto para tu empresa.</p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/573147304885?text=Hola!%20Me%20interesa%20un%20servicio%20de%20ADX%20Soluci%C3%B3n%20Digital" target="_blank" class="wa-btn-big">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp · 314 730 4885
+      </a>
+      <a href="https://www.instagram.com/andydav.x/" target="_blank" class="ig-btn-big">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Instagram · @andydav.x
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="logo-wrap" style="margin-bottom:12px;display:inline-flex;">
+        <div class="logo-mark">ADX</div>
+        <span class="logo-text">ADX <span>Solución Digital</span></span>
+      </a>
+      <p>Agencia de soporte técnico integral. Desarrollo web, marketing, videos, automatizaciones y más. Colombia.</p>
+    </div>
+    <div>
+      <div class="footer-social" style="margin-bottom:12px;">
+        <a href="https://www.instagram.com/andydav.x/" target="_blank" class="social-btn ig">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:17px;height:17px"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://wa.me/573147304885" target="_blank" class="social-btn wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:17px;height:17px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+      <div class="footer-copy">
+        © 2025 ADX Solución Digital · Colombia<br>
+        <a href="https://www.instagram.com/andydav.x/" target="_blank">@andydav.x</a> · 314 730 4885
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// NAV SCROLL
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// HAMBURGER MOBILE
+function toggleMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const btn = document.getElementById('hamburger');
+  const isOpen = menu.classList.contains('open');
+  if (isOpen) {
+    menu.classList.remove('open');
+    btn.classList.remove('open');
+  } else {
+    menu.classList.add('open');
+    btn.classList.add('open');
+  }
+}
+
+function closeMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+// GALLERY FILTER
+function filterGallery(category, btn) {
+  // Update buttons
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  // Filter cards
+  const cards = document.querySelectorAll('.g-card');
+  cards.forEach(card => {
+    const cat = card.getAttribute('data-category');
+    const show = category === 'todos' || cat === category;
+    card.style.transition = 'opacity 0.3s, transform 0.3s';
+    if (show) {
+      card.style.opacity = '1';
+      card.style.transform = '';
+      card.style.display = '';
+    } else {
+      card.style.opacity = '0.15';
+      card.style.transform = 'scale(0.96)';
+    }
+  });
+}
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      closeMenu();
+    }
+  });
+});
+</script>
+
+</body>
+</html>
